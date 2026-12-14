@@ -67,40 +67,45 @@ On PC1, verify its IP address and default gateway, then ping `192.168.10.1`.
 
 > IOS feature support varies by image. The C2691 image used in this lab does not behave like a modern Catalyst switch for every VLAN database/configuration command. Use commands available in the selected image rather than assuming all Catalyst syntax is supported.
 
+## 📷 Network topology evidence
 
----
+The following captures correspond to the addressing, switching and endpoint checks described above.
 
-## 🗺️ Network topology — captured lab evidence
-
-These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+## 🧭 Router and switch interface state
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png" alt="Original lab screenshot 6" width="900">
-  <br><em>Original lab capture 6 — VirtualBox_Ubuntu_12_12_2026_16_10_31.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_51_19.png" alt="R1 interface summary showing Fa0/0 and the VLAN 10/VLAN 20 subinterfaces up." width="900">
+  <br><em>R1 interface summary showing Fa0/0 and the VLAN 10/VLAN 20 subinterfaces up.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png" alt="Original lab screenshot 7" width="900">
-  <br><em>Original lab capture 7 — VirtualBox_Ubuntu_12_12_2026_16_39_55.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_51_46.png" alt="ESW1 interface summary showing the VLAN 10 SVI and physical switch ports." width="900">
+  <br><em>ESW1 interface summary showing the VLAN 10 SVI and physical switch ports.</em>
+</p>
+
+
+## 🖥️ Endpoint addressing and connectivity
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png" alt="PC1 configured as 192.168.10.10/24 with default gateway 192.168.10.1." width="900">
+  <br><em>PC1 configured as 192.168.10.10/24 with default gateway 192.168.10.1.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png" alt="Original lab screenshot 8" width="900">
-  <br><em>Original lab capture 8 — VirtualBox_Ubuntu_12_12_2026_16_41_29.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png" alt="PC2 configured in VLAN 20; the capture shows successful reachability to PC1 across the routed VLANs." width="900">
+  <br><em>PC2 configured in VLAN 20; the capture shows successful reachability to PC1 across the routed VLANs.</em>
+</p>
+
+
+## 🔀 Switch access ports and trunk
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png" alt="ESW1 port status showing Fa1/0 in VLAN 10, Fa1/1 in VLAN 20 and Fa1/15 as the trunk." width="900">
+  <br><em>ESW1 port status showing Fa1/0 in VLAN 10, Fa1/1 in VLAN 20 and Fa1/15 as the trunk.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png" alt="Original lab screenshot 9" width="900">
-  <br><em>Original lab capture 9 — VirtualBox_Ubuntu_12_12_2026_18_36_04.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png" alt="Original lab screenshot 10" width="900">
-  <br><em>Original lab capture 10 — VirtualBox_Ubuntu_12_12_2026_18_36_20.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png" alt="Original lab screenshot 11" width="900">
-  <br><em>Original lab capture 11 — VirtualBox_Ubuntu_12_12_2026_18_37_16.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png" alt="ESW1 trunk output confirming 802.1Q trunking on Fa1/15 and VLANs 1, 10 and 20 active." width="900">
+  <br><em>ESW1 trunk output confirming 802.1Q trunking on Fa1/15 and VLANs 1, 10 and 20 active.</em>
 </p>
 
