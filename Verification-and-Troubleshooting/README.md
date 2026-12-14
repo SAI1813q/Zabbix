@@ -1,4 +1,12 @@
-# Verification and troubleshooting
+# 🧪 Verification & Troubleshooting
+<p align="center">
+  <img src="https://img.shields.io/badge/Zabbix-8.0-red?logo=zabbix&logoColor=white" alt="Zabbix 8.0">
+  <img src="https://img.shields.io/badge/GNS3-Lab-blue" alt="GNS3 lab">
+  <img src="https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white" alt="Cisco IOS">
+  <img src="https://img.shields.io/badge/SNMP-v2c-orange" alt="SNMPv2c">
+  <img src="https://img.shields.io/badge/Evidence-Original%20Screenshots-success" alt="Original screenshot evidence">
+</p>
+
 
 This document separates checks that were demonstrated in the lab from follow-up work that still needs explicit testing.
 
@@ -66,3 +74,46 @@ The available screenshots do not establish that all trigger conditions were deli
 4. Configure a media type and test notification delivery.
 5. Export the Zabbix template and document the import procedure.
 6. Replace SNMPv2c with SNMPv3 and verify polling again.
+
+
+---
+
+## 🧪 Verification — captured results and interface views
+
+These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png" alt="Original lab screenshot 20" width="900">
+  <br><em>Original lab capture 20 — VirtualBox_Ubuntu_12_12_2026_18_52_37.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png" alt="Original lab screenshot 21" width="900">
+  <br><em>Original lab capture 21 — VirtualBox_Ubuntu_12_12_2026_18_52_52.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png" alt="Original lab screenshot 22" width="900">
+  <br><em>Original lab capture 22 — VirtualBox_Ubuntu_12_12_2026_18_53_17.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png" alt="Original lab screenshot 23" width="900">
+  <br><em>Original lab capture 23 — VirtualBox_Ubuntu_12_12_2026_18_53_35.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png" alt="Original lab screenshot 24" width="900">
+  <br><em>Original lab capture 24 — VirtualBox_Ubuntu_12_12_2026_18_53_49.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png" alt="Original lab screenshot 25" width="900">
+  <br><em>Original lab capture 25 — VirtualBox_Ubuntu_12_12_2026_19_13_44.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png" alt="Original lab screenshot 26" width="900">
+  <br><em>Original lab capture 26 — VirtualBox_Ubuntu_12_12_2026_19_14_07.png</em>
+</p>
+
