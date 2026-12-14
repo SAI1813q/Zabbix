@@ -77,189 +77,198 @@ The guides are kept as **separate folders in the repository root**—there is no
 | [Verification-and-Troubleshooting](Verification-and-Troubleshooting/) | Verified results, troubleshooting steps and next validation tests |
 | [Photos](Photos/) | Original lab screenshots |
 
+
 ## 🖼️ Lab screenshots
 
-The screenshots below are embedded directly from the repository's `Photos/` folder.
+The original captures are grouped by what they demonstrate. Each image is embedded directly from `Photos/` with a descriptive caption so readers can connect the screenshot to the relevant implementation step.
+
+### 🏗️ Lab architecture and environment
 
 <details>
-<summary>📷 Screenshot 01</summary>
+<summary>📷 GNS3 lab topology: R1, ESW1, NAT and VPCS endpoints.</summary>
 
-![Screenshot 2026-12-12 202209.png](Photos/Screenshot%202026-12-12%20202209.png)
+![ GNS3 lab topology: R1, ESW1, NAT and VPCS endpoints. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_50_43.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 02</summary>
+<summary>📷 Ubuntu route table showing the route to the GNS3 VLAN 10 subnet.</summary>
 
-![VirtualBox_Ubuntu_06_12_2026_16_21_43.png](Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png)
+![ Ubuntu route table showing the route to the GNS3 VLAN 10 subnet. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png)
+
+</details>
+
+### 🗺️ Router, switch and endpoint topology
+
+<details>
+<summary>📷 R1 interface summary with routed uplink and VLAN subinterfaces.</summary>
+
+![ R1 interface summary with routed uplink and VLAN subinterfaces. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_19.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 03</summary>
+<summary>📷 ESW1 interface summary including VLAN 10 management SVI.</summary>
 
-![VirtualBox_Ubuntu_06_12_2026_16_30_24.png](Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 04</summary>
-
-![VirtualBox_Ubuntu_09_12_2026_17_45_28.png](Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png)
+![ ESW1 interface summary including VLAN 10 management SVI. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_46.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 05</summary>
+<summary>📷 PC1 address and VLAN 10 default gateway configuration.</summary>
 
-![VirtualBox_Ubuntu_09_12_2026_18_05_07.png](Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 06</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_16_10_31.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png)
+![ PC1 address and VLAN 10 default gateway configuration. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 07</summary>
+<summary>📷 PC2 VLAN 20 addressing and successful ping to PC1 across VLANs.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_16_39_55.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 08</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_16_41_29.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png)
+![ PC2 VLAN 20 addressing and successful ping to PC1 across VLANs. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 09</summary>
+<summary>📷 ESW1 access-port status for VLAN 10/VLAN 20 and trunk port.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_36_04.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 10</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_36_20.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png)
+![ ESW1 access-port status for VLAN 10/VLAN 20 and trunk port. ](Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 11</summary>
+<summary>📷 ESW1 802.1Q trunk details and active VLAN list.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_37_16.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png)
+![ ESW1 802.1Q trunk details and active VLAN list. ](Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png)
+
+</details>
+
+### 📡 SNMP and Zabbix monitoring configuration
+
+<details>
+<summary>📷 ESW1 SNMP configuration excerpt with read-only community and ACL.</summary>
+
+![ ESW1 SNMP configuration excerpt with read-only community and ACL. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_40_38.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 12</summary>
+<summary>📷 Cisco SNMP configuration excerpt with location, contact and ACL.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_39_19.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_19.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 13</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_39_43.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_43.png)
+![ Cisco SNMP configuration excerpt with location, contact and ACL. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_48_17.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 14</summary>
+<summary>📷 Zabbix Cisco-R1 host configuration and SNMP interface.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_40_38.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_40_38.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 15</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_41_20.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_41_20.png)
+![ Zabbix Cisco-R1 host configuration and SNMP interface. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 16</summary>
+<summary>📷 Zabbix switch host configuration and SNMP interface.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_48_17.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_48_17.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 17</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_50_43.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_50_43.png)
+![ Zabbix switch host configuration and SNMP interface. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 18</summary>
+<summary>📷 Zabbix Hosts list showing the monitored Cisco devices and server.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_51_19.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_19.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 19</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_51_46.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_46.png)
+![ Zabbix Hosts list showing the monitored Cisco devices and server. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 20</summary>
+<summary>📷 Enabled Zabbix network-interface discovery rule.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_52_37.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 21</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_52_52.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png)
+![ Enabled Zabbix network-interface discovery rule. ](Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 22</summary>
+<summary>📷 Discovered interface item prototypes for counters and status.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_53_17.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 23</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_18_53_35.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png)
+![ Discovered interface item prototypes for counters and status. ](Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 24</summary>
+<summary>📷 Latest data view during initial interface item setup.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_18_53_49.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png)
-
-</details>
-
-<details>
-<summary>📷 Screenshot 25</summary>
-
-![VirtualBox_Ubuntu_12_12_2026_19_13_44.png](Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png)
+![ Latest data view during initial interface item setup. ](Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png)
 
 </details>
 
 <details>
-<summary>📷 Screenshot 26</summary>
+<summary>📷 Latest data view with populated interface values.</summary>
 
-![VirtualBox_Ubuntu_12_12_2026_19_14_07.png](Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png)
+![ Latest data view with populated interface values. ](Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png)
+
+</details>
+
+<details>
+<summary>📷 Cisco-R1 trigger configuration list.</summary>
+
+![ Cisco-R1 trigger configuration list. ](Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png)
+
+</details>
+
+<details>
+<summary>📷 Switch trigger configuration list.</summary>
+
+![ Switch trigger configuration list. ](Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png)
+
+</details>
+
+<details>
+<summary>📷 Dashboard editor while adding the VLAN 10 traffic graph widget.</summary>
+
+![ Dashboard editor while adding the VLAN 10 traffic graph widget. ](Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png)
+
+</details>
+
+### 🧪 Dashboard and troubleshooting observations
+
+<details>
+<summary>📷 Network Operations Center dashboard overview.</summary>
+
+![ Network Operations Center dashboard overview. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png)
+
+</details>
+
+<details>
+<summary>📷 Dashboard traffic graphs for VLAN 10 and R1 interfaces.</summary>
+
+![ Dashboard traffic graphs for VLAN 10 and R1 interfaces. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png)
+
+</details>
+
+<details>
+<summary>📷 Zabbix Problems page showing R1 VLAN subinterface link-down events.</summary>
+
+![ Zabbix Problems page showing R1 VLAN subinterface link-down events. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_19.png)
+
+</details>
+
+<details>
+<summary>📷 R1 CLI shutdown/no-shutdown session and interface recovery messages.</summary>
+
+![ R1 CLI shutdown/no-shutdown session and interface recovery messages. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_43.png)
+
+</details>
+
+<details>
+<summary>📷 Zabbix problem history showing the interface events resolved.</summary>
+
+![ Zabbix problem history showing the interface events resolved. ](Photos/VirtualBox_Ubuntu_12_12_2026_18_41_20.png)
+
+</details>
+
+<details>
+<summary>📷 Mailbox view showing Zabbix problem/resolution message subjects.</summary>
+
+![ Mailbox view showing Zabbix problem/resolution message subjects. ](Photos/Screenshot%202026-12-12%20202209.png)
 
 </details>
 
