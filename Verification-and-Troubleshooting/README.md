@@ -75,45 +75,42 @@ The available screenshots do not establish that all trigger conditions were deli
 5. Export the Zabbix template and document the import procedure.
 6. Replace SNMPv2c with SNMPv3 and verify polling again.
 
+## 📷 Verification evidence
 
----
+These captures show the monitoring views and troubleshooting observations. A displayed problem or message is evidence of the captured UI state, not proof that every possible notification or remediation workflow was tested.
 
-## 🧪 Verification — captured results and interface views
-
-These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+## 📊 Completed monitoring dashboard
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png" alt="Original lab screenshot 20" width="900">
-  <br><em>Original lab capture 20 — VirtualBox_Ubuntu_12_12_2026_18_52_37.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png" alt="Network Operations Center dashboard showing host availability, system information and interface operational-status widgets." width="900">
+  <br><em>Network Operations Center dashboard showing host availability, system information and interface operational-status widgets.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png" alt="Original lab screenshot 21" width="900">
-  <br><em>Original lab capture 21 — VirtualBox_Ubuntu_12_12_2026_18_52_52.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png" alt="Dashboard traffic panels for VLAN 10 and R1 FastEthernet interfaces, with received/sent traffic plotted over time." width="900">
+  <br><em>Dashboard traffic panels for VLAN 10 and R1 FastEthernet interfaces, with received/sent traffic plotted over time.</em>
+</p>
+
+
+## 🚨 Problem and recovery observations
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_39_19.png" alt="Zabbix Problems page showing interface link-down events for R1 VLAN subinterfaces." width="900">
+  <br><em>Zabbix Problems page showing interface link-down events for R1 VLAN subinterfaces.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png" alt="Original lab screenshot 22" width="900">
-  <br><em>Original lab capture 22 — VirtualBox_Ubuntu_12_12_2026_18_53_17.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_39_43.png" alt="R1 CLI session showing a FastEthernet0/1 shutdown followed by no shutdown and link-state recovery messages." width="900">
+  <br><em>R1 CLI session showing a FastEthernet0/1 shutdown followed by no shutdown and link-state recovery messages.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png" alt="Original lab screenshot 23" width="900">
-  <br><em>Original lab capture 23 — VirtualBox_Ubuntu_12_12_2026_18_53_35.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_41_20.png" alt="Zabbix Problems history showing the interface link-down events marked RESOLVED." width="900">
+  <br><em>Zabbix Problems history showing the interface link-down events marked RESOLVED.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png" alt="Original lab screenshot 24" width="900">
-  <br><em>Original lab capture 24 — VirtualBox_Ubuntu_12_12_2026_18_53_49.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png" alt="Original lab screenshot 25" width="900">
-  <br><em>Original lab capture 25 — VirtualBox_Ubuntu_12_12_2026_19_13_44.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png" alt="Original lab screenshot 26" width="900">
-  <br><em>Original lab capture 26 — VirtualBox_Ubuntu_12_12_2026_19_14_07.png</em>
+  <img src="../Photos/Screenshot%202026-12-12%20202209.png" alt="Mailbox capture showing Zabbix problem/resolution message subjects. This records the messages visible in the screenshot; it does not document the full media-type configuration." width="900">
+  <br><em>Mailbox capture showing Zabbix problem/resolution message subjects. This records the messages visible in the screenshot; it does not document the full media-type configuration.</em>
 </p>
 
