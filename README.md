@@ -1,109 +1,305 @@
-# Zabbix Network Monitoring and Infrastructure Observability
+# 🌐 Zabbix Network Monitoring & Infrastructure Observability
 
-A hands-on network monitoring lab built with **Zabbix 8.0, GNS3, Cisco IOS virtual devices, and SNMPv2c**. The project demonstrates how to bring network devices into a monitoring platform, discover interfaces, collect interface data, and present infrastructure status through dashboards and graphs.
+<p align="center">
+  <img src="https://img.shields.io/badge/Zabbix-8.0-red?logo=zabbix&logoColor=white" alt="Zabbix 8.0">
+  <img src="https://img.shields.io/badge/GNS3-Network%20Lab-blue?logo=gnubash&logoColor=white" alt="GNS3">
+  <img src="https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white" alt="Cisco IOS">
+  <img src="https://img.shields.io/badge/SNMP-v2c-orange" alt="SNMP v2c">
+  <img src="https://img.shields.io/badge/Platform-Ubuntu-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu">
+  <img src="https://img.shields.io/badge/Status-Lab%20Implemented-success" alt="Lab implemented">
+</p>
 
-> This repository documents a working learning lab, not a production deployment. The screenshots in [Photos/](Photos/) are evidence from the implementation. Features marked as future work have not been represented as completed.
+<p align="center">
+  <strong>A practical network monitoring lab using Zabbix, GNS3, Cisco IOS and SNMP.</strong>
+</p>
 
-## What this project demonstrates
+---
 
-- A small routed and switched Cisco topology simulated in GNS3.
-- SNMPv2c read-only polling from Zabbix to Cisco IOS devices.
-- Zabbix host configuration and SNMP interface discovery.
-- Interface inventory and operational-state visibility.
-- Collection and visualization of interface traffic counters.
-- Dashboard views for host availability, VLAN 10, router interfaces, and network status.
-- CLI-based verification and troubleshooting of SNMP and switching.
+## 🎯 Project overview
 
-## Lab stack
+This project demonstrates how to monitor a small routed and switched network using **Zabbix 8.0**. Cisco IOS devices are simulated in GNS3 and expose management data through **SNMPv2c read-only polling**. Zabbix discovers interfaces, collects monitoring values, and presents network visibility through dashboards and graphs.
 
-| Component | Implementation |
+> ⚠️ This is a virtual learning lab, not a production deployment. The repository documents the implemented scope and distinguishes verified functionality from future improvements.
+
+## ✨ What was implemented
+
+- 🧩 Cisco router and switch topology simulated in GNS3.
+- 🔀 VLAN 10 and VLAN 20 with router-on-a-stick routing.
+- 🔐 SNMPv2c read-only monitoring on Cisco IOS devices.
+- 🔎 Zabbix host configuration and SNMP interface discovery.
+- 📈 Interface counter collection and graph/dashboard views.
+- 🖥️ Host availability, VLAN 10, interface status and traffic monitoring views.
+- 🧪 CLI verification using ping, `snmpwalk` and `snmpget`.
+
+## 🛠️ Technology stack
+
+| Technology | Purpose |
 |---|---|
-| Monitoring platform | Zabbix 8.0 |
-| Virtualization | Oracle VirtualBox |
-| Network emulator | GNS3 (local server) |
-| Network devices | Cisco 7200 (R1), Cisco 2691 (ESW1) |
-| Monitoring protocol | SNMPv2c, read-only |
-| Monitoring server OS | Ubuntu 26.04.1 LTS virtual machine |
+| Zabbix 8.0 | Network monitoring and visualization |
+| GNS3 | Network device and endpoint emulation |
+| Cisco 7200 (R1) | Routing and VLAN gateway interfaces |
+| Cisco 2691 (ESW1) | Layer 2 switching and trunk connectivity |
+| SNMPv2c | Read-only device monitoring |
+| Ubuntu 26.04.1 LTS | Monitoring/lab virtual machine |
+| Oracle VirtualBox | Virtualization platform |
 
-## Topology and addressing
-
-The lab uses a Cisco router connected to a Cisco switch. The router provides VLAN 10 and VLAN 20 gateway interfaces using 802.1Q subinterfaces (router-on-a-stick). A test PC is connected to the switch in VLAN 10.
+## 🗺️ Network topology
 
 | Node / interface | Address / role |
 |---|---|
-| R1 FastEthernet0/0 | 192.168.122.250/24 (GNS3/VM-side network) |
-| R1 FastEthernet0/1.10 | 192.168.10.1/24 (VLAN 10 gateway) |
-| R1 FastEthernet0/1.20 | 192.168.20.1/24 (VLAN 20 gateway) |
-| ESW1 management SVI | 192.168.10.2 (polled by Zabbix) |
-| PC1 | 192.168.10.10/24, default gateway 192.168.10.1 |
+| R1 FastEthernet0/0 | 192.168.122.250/24 — GNS3/VM-side network |
+| R1 FastEthernet0/1.10 | 192.168.10.1/24 — VLAN 10 gateway |
+| R1 FastEthernet0/1.20 | 192.168.20.1/24 — VLAN 20 gateway |
+| ESW1 VLAN 10 SVI | 192.168.10.2 — switch management/polling |
+| PC1 | 192.168.10.10/24 — VLAN 10 endpoint |
 | ESW1 Fa1/15 | 802.1Q trunk toward R1 |
 
-The management and monitoring paths depend on the lab's GNS3/VirtualBox networking. See [the topology notes](docs/network-topology.md) before reproducing it.
+The Zabbix polling source address depends on the VirtualBox/GNS3 network path. SNMP access lists must permit the source address actually seen by each Cisco device.
 
-## Monitoring workflow
+## 🔄 Monitoring workflow
 
 1. Configure SNMP read-only access on the Cisco devices.
-2. Add the devices to Zabbix with their reachable management addresses and SNMP credentials.
-3. Apply SNMP monitoring and interface discovery.
-4. Allow discovery and polling to populate interface data.
-5. Review interface inventory, operational status, counters, graphs, and dashboard widgets.
-6. Verify the underlying values independently with SNMP CLI commands.
+2. Add the devices in Zabbix using their reachable management IP addresses.
+3. Configure SNMP interfaces and matching credentials.
+4. Enable interface discovery and allow polling to populate interface data.
+5. Review Latest data, interface state, counters, graphs and dashboard widgets.
+6. Compare Zabbix values with direct SNMP CLI checks when troubleshooting.
 
-The implementation notes and verification evidence are in:
-- [Architecture](docs/architecture.md)
-- [Network topology](docs/network-topology.md)
-- [SNMP and Zabbix configuration](docs/monitoring-implementation.md)
-- [Verification and troubleshooting](docs/verification-and-troubleshooting.md)
+## 📚 Project sections
 
-## Dashboard and evidence
+The guides are kept as **separate folders in the repository root**—there is no `docs/` directory.
 
-The original implementation screenshots are preserved in the [Photos/](Photos/) folder. They document the GNS3 topology, Cisco IOS/SNMP checks, Zabbix discovery and latest-data views, and dashboard/graph configuration. Browse the screenshots alongside the implementation and verification notes linked above.
+| Folder | Contents |
+|---|---|
+| [Architecture](Architecture/) | Logical architecture, components and SNMP data flow |
+| [Network-Topology](Network-Topology/) | Device inventory, IP addressing, VLANs and verification commands |
+| [Monitoring-Implementation](Monitoring-Implementation/) | SNMP configuration approach, Zabbix workflow and IF-MIB counters |
+| [Verification-and-Troubleshooting](Verification-and-Troubleshooting/) | Verified results, troubleshooting steps and next validation tests |
+| [Photos](Photos/) | Original lab screenshots |
 
-## Important scope and limitations
+## 🖼️ Lab screenshots
 
-- SNMPv2c is used for this isolated lab. Use SNMPv3 with authentication and privacy for production environments.
-- The community string shown in lab commands is an example lab credential. Do not reuse it outside this isolated environment.
-- The screenshots establish interface discovery, SNMP polling, and dashboard/graph views. They do **not** establish that every alert/trigger has been end-to-end tested or that automated remediation is configured.
-- Interface counters are cumulative counters; traffic-rate graphs depend on Zabbix preprocessing/calculation and polling intervals.
-- The lab is a virtual simulation. It does not represent a physically deployed enterprise network.
+The screenshots below are embedded directly from the repository's `Photos/` folder.
 
-## Reproduce the lab
+<details>
+<summary>📷 Screenshot 01</summary>
 
-1. Install Ubuntu in a virtual machine and install GNS3 plus Zabbix.
-2. Import compatible Cisco IOS images that you are licensed to use.
-3. Build the router–switch topology and configure VLANs, router subinterfaces, and the trunk.
-4. Configure SNMP read-only access on each device, ensuring the Zabbix server's source address is permitted.
-5. Confirm reachability and run `snmpwalk` from the Zabbix server before troubleshooting the frontend.
-6. Add hosts and configure SNMP interface discovery in Zabbix.
-7. Wait for discovery/polling, then inspect Latest data and graph values before building dashboard widgets.
+![Screenshot 2026-12-12 202209.png](Photos/Screenshot%202026-12-12%20202209.png)
 
-See the detailed notes linked above. Exact interface numbering and IOS feature support can differ between images.
+</details>
 
-## Future improvements
+<details>
+<summary>📷 Screenshot 02</summary>
 
-- Replace SNMPv2c with SNMPv3.
-- Create and test explicit trigger prototypes for interface-down and utilization thresholds.
-- Validate alert delivery through a configured media type.
-- Add CPU, memory, device uptime, and error/discard monitoring where supported by the IOS image.
-- Add a documented baseline and repeatable traffic-generation test for utilization graphs.
-- Export Zabbix templates and configuration artifacts so the setup is easier to reproduce.
+![VirtualBox_Ubuntu_06_12_2026_16_21_43.png](Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png)
 
-## Repository structure
+</details>
 
-```text
-.
-├── Photos/                         # Original implementation screenshots
-├── docs/
-│   ├── architecture.md
-│   ├── network-topology.md
-│   ├── monitoring-implementation.md
-│   └── verification-and-troubleshooting.md
-└── README.md
-```
+<details>
+<summary>📷 Screenshot 03</summary>
 
-## Skills demonstrated
+![VirtualBox_Ubuntu_06_12_2026_16_30_24.png](Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png)
 
-Network monitoring fundamentals · SNMP · Cisco IOS · VLANs · 802.1Q trunking · Router-on-a-stick · Zabbix host configuration · Low-level discovery · Interface counters · Dashboarding · CLI troubleshooting · GNS3 · VirtualBox · Ubuntu
+</details>
+
+<details>
+<summary>📷 Screenshot 04</summary>
+
+![VirtualBox_Ubuntu_09_12_2026_17_45_28.png](Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 05</summary>
+
+![VirtualBox_Ubuntu_09_12_2026_18_05_07.png](Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 06</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_16_10_31.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 07</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_16_39_55.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 08</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_16_41_29.png](Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 09</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_36_04.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 10</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_36_20.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 11</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_37_16.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 12</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_39_19.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_19.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 13</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_39_43.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_39_43.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 14</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_40_38.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_40_38.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 15</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_41_20.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_41_20.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 16</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_48_17.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_48_17.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 17</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_50_43.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_50_43.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 18</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_51_19.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_19.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 19</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_51_46.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_51_46.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 20</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_52_37.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 21</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_52_52.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 22</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_53_17.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 23</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_53_35.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_35.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 24</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_18_53_49.png](Photos/VirtualBox_Ubuntu_12_12_2026_18_53_49.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 25</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_19_13_44.png](Photos/VirtualBox_Ubuntu_12_12_2026_19_13_44.png)
+
+</details>
+
+<details>
+<summary>📷 Screenshot 26</summary>
+
+![VirtualBox_Ubuntu_12_12_2026_19_14_07.png](Photos/VirtualBox_Ubuntu_12_12_2026_19_14_07.png)
+
+</details>
+
+## ✅ Verification summary
+
+| Test / feature | Result documented |
+|---|---|
+| VLAN 10 PC-to-gateway connectivity | ✅ Verified |
+| SNMP walk/get to Cisco devices | ✅ Verified |
+| ESW1 interface discovery | ✅ Populated |
+| VLAN 10 interface counters | ✅ Values returned and increased between checks |
+| Zabbix latest data | ✅ Populated after polling |
+| Dashboard and graph views | ✅ Configured and displayed |
+| End-to-end alert notification delivery | ⏳ Not claimed as tested |
+| Automated remediation | ⏳ Not implemented/documented |
+
+## 🔒 Security and limitations
+
+- SNMPv2c is used for this isolated lab; prefer SNMPv3 with authentication and privacy in production.
+- Restrict SNMP polling to the monitoring server using ACLs/firewall rules.
+- Never publish real community strings or credentials. The lab community value should not be reused.
+- Interface counters are cumulative. A traffic-rate graph requires a correct delta/rate calculation and suitable units.
+- A dashboard panel labelled alerts does not, by itself, prove trigger testing or notification delivery.
+- Cisco IOS images are not included; use images you are licensed to run.
+
+## 🚀 Future improvements
+
+- Migrate monitoring to SNMPv3.
+- Configure and test interface-down and utilization triggers.
+- Configure and validate notification delivery.
+- Add CPU, memory, uptime, errors and discards where supported.
+- Export Zabbix templates and sanitized device configurations.
+- Add repeatable traffic-generation tests and document measured rate calculations.
+
+## 🧠 Skills demonstrated
+
+**Network monitoring · SNMP · Zabbix · Cisco IOS · VLANs · 802.1Q trunking · Router-on-a-stick · IF-MIB · Interface discovery · Network troubleshooting · GNS3 · VirtualBox · Ubuntu**
 
 ---
-Built as a practical networking and infrastructure-monitoring portfolio project.
+
+<p align="center">
+  <strong>Built as a hands-on networking and infrastructure monitoring portfolio project.</strong>
+</p>
