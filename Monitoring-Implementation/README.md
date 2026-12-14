@@ -78,50 +78,78 @@ For a valid traffic-rate graph, use Zabbix preprocessing or a suitable calculate
 - Keep secrets out of screenshots, exported configurations, and Git history.
 - Use a dedicated management network where possible.
 
+## 📷 Zabbix and SNMP configuration evidence
 
----
+Screenshots are grouped by the configuration step they demonstrate. The captured community value is a lab-only example; do not reuse it.
 
-## 📡 Monitoring implementation — captured evidence
-
-These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+## 🔐 Cisco SNMP configuration
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_39_19.png" alt="Original lab screenshot 12" width="900">
-  <br><em>Original lab capture 12 — VirtualBox_Ubuntu_12_12_2026_18_39_19.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_40_38.png" alt="ESW1 SNMP configuration excerpt showing the read-only community and access-list restriction." width="900">
+  <br><em>ESW1 SNMP configuration excerpt showing the read-only community and access-list restriction.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_39_43.png" alt="Original lab screenshot 13" width="900">
-  <br><em>Original lab capture 13 — VirtualBox_Ubuntu_12_12_2026_18_39_43.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_48_17.png" alt="Cisco SNMP configuration excerpt showing the read-only community, device location/contact and permitted source ACL." width="900">
+  <br><em>Cisco SNMP configuration excerpt showing the read-only community, device location/contact and permitted source ACL.</em>
+</p>
+
+
+## 🖧 Zabbix host registration
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_37.png" alt="Zabbix host configuration for Cisco-R1 with its SNMP interface at 192.168.122.250." width="900">
+  <br><em>Zabbix host configuration for Cisco-R1 with its SNMP interface at 192.168.122.250.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_40_38.png" alt="Original lab screenshot 14" width="900">
-  <br><em>Original lab capture 14 — VirtualBox_Ubuntu_12_12_2026_18_40_38.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_52_52.png" alt="Zabbix host configuration for the switch with its SNMP interface at 192.168.10.2." width="900">
+  <br><em>Zabbix host configuration for the switch with its SNMP interface at 192.168.10.2.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_41_20.png" alt="Original lab screenshot 15" width="900">
-  <br><em>Original lab capture 15 — VirtualBox_Ubuntu_12_12_2026_18_41_20.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png" alt="Zabbix Hosts page listing Cisco-R1, switch and the Zabbix server, including their monitoring availability." width="900">
+  <br><em>Zabbix Hosts page listing Cisco-R1, switch and the Zabbix server, including their monitoring availability.</em>
+</p>
+
+
+## 🔎 Interface discovery and item creation
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png" alt="Zabbix Discovery rules page showing the network-interface discovery rule enabled for the switch." width="900">
+  <br><em>Zabbix Discovery rules page showing the network-interface discovery rule enabled for the switch.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_48_17.png" alt="Original lab screenshot 16" width="900">
-  <br><em>Original lab capture 16 — VirtualBox_Ubuntu_12_12_2026_18_48_17.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png" alt="Discovered interface item prototypes for traffic, operational status, speed and packet counters." width="900">
+  <br><em>Discovered interface item prototypes for traffic, operational status, speed and packet counters.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_50_43.png" alt="Original lab screenshot 17" width="900">
-  <br><em>Original lab capture 17 — VirtualBox_Ubuntu_12_12_2026_18_50_43.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png" alt="Latest data view during the discovery/item setup stage, before the interface values had populated." width="900">
+  <br><em>Latest data view during the discovery/item setup stage, before the interface values had populated.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_51_19.png" alt="Original lab screenshot 18" width="900">
-  <br><em>Original lab capture 18 — VirtualBox_Ubuntu_12_12_2026_18_51_19.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png" alt="Latest data view showing returned values for the discovered interface items." width="900">
+  <br><em>Latest data view showing returned values for the discovered interface items.</em>
+</p>
+
+
+## ⚙️ Trigger definitions and dashboard setup
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png" alt="Zabbix trigger configuration list for the Cisco-R1 host." width="900">
+  <br><em>Zabbix trigger configuration list for the Cisco-R1 host.</em>
 </p>
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_51_46.png" alt="Original lab screenshot 19" width="900">
-  <br><em>Original lab capture 19 — VirtualBox_Ubuntu_12_12_2026_18_51_46.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png" alt="Zabbix trigger configuration list for the switch host." width="900">
+  <br><em>Zabbix trigger configuration list for the switch host.</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png" alt="Dashboard editor while adding the VLAN 10 Traffic graph widget." width="900">
+  <br><em>Dashboard editor while adding the VLAN 10 Traffic graph widget.</em>
 </p>
 
