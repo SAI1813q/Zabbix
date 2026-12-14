@@ -1,4 +1,12 @@
-# Architecture
+# 🏗️ Architecture
+<p align="center">
+  <img src="https://img.shields.io/badge/Zabbix-8.0-red?logo=zabbix&logoColor=white" alt="Zabbix 8.0">
+  <img src="https://img.shields.io/badge/GNS3-Lab-blue" alt="GNS3 lab">
+  <img src="https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white" alt="Cisco IOS">
+  <img src="https://img.shields.io/badge/SNMP-v2c-orange" alt="SNMPv2c">
+  <img src="https://img.shields.io/badge/Evidence-Original%20Screenshots-success" alt="Original screenshot evidence">
+</p>
+
 
 ## Objective
 
@@ -43,3 +51,36 @@ The diagram is a logical representation of the implemented lab. The Zabbix serve
 - A successful ping proves IP reachability, not SNMP authorization or correct OID mapping.
 - A successful SNMP walk proves that an SNMP response was received for the requested OID subtree; it does not prove every Zabbix item or trigger is configured correctly.
 - Interface counters are cumulative. A rate requires comparing counter changes over time and accounting for the polling interval and counter width.
+
+
+---
+
+## 🏗️ Architecture — lab setup evidence
+
+These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+
+<p align="center">
+  <img src="../Photos/Screenshot%202026-12-12%20202209.png" alt="Original lab screenshot 1" width="900">
+  <br><em>Original lab capture 1 — Screenshot 2026-12-12 202209.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png" alt="Original lab screenshot 2" width="900">
+  <br><em>Original lab capture 2 — VirtualBox_Ubuntu_06_12_2026_16_21_43.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png" alt="Original lab screenshot 3" width="900">
+  <br><em>Original lab capture 3 — VirtualBox_Ubuntu_06_12_2026_16_30_24.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png" alt="Original lab screenshot 4" width="900">
+  <br><em>Original lab capture 4 — VirtualBox_Ubuntu_09_12_2026_17_45_28.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png" alt="Original lab screenshot 5" width="900">
+  <br><em>Original lab capture 5 — VirtualBox_Ubuntu_09_12_2026_18_05_07.png</em>
+</p>
+
