@@ -52,35 +52,22 @@ The diagram is a logical representation of the implemented lab. The Zabbix serve
 - A successful SNMP walk proves that an SNMP response was received for the requested OID subtree; it does not prove every Zabbix item or trigger is configured correctly.
 - Interface counters are cumulative. A rate requires comparing counter changes over time and accounting for the polling interval and counter width.
 
+## 📷 Architecture evidence
 
----
+These captures show the actual GNS3 lab layout and the Ubuntu-side route used to reach the lab network.
 
-## 🏗️ Architecture — lab setup evidence
-
-These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+## 🧩 GNS3 emulated environment
 
 <p align="center">
-  <img src="../Photos/Screenshot%202026-12-12%20202209.png" alt="Original lab screenshot 1" width="900">
-  <br><em>Original lab capture 1 — Screenshot 2026-12-12 202209.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_50_43.png" alt="GNS3 project showing R1, ESW1, NAT and the VPCS endpoints connected in the lab." width="900">
+  <br><em>GNS3 project showing R1, ESW1, NAT and the VPCS endpoints connected in the lab.</em>
 </p>
 
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_21_43.png" alt="Original lab screenshot 2" width="900">
-  <br><em>Original lab capture 2 — VirtualBox_Ubuntu_06_12_2026_16_21_43.png</em>
-</p>
+
+## 🛣️ Ubuntu-to-lab routing
 
 <p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_06_12_2026_16_30_24.png" alt="Original lab screenshot 3" width="900">
-  <br><em>Original lab capture 3 — VirtualBox_Ubuntu_06_12_2026_16_30_24.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_17_45_28.png" alt="Original lab screenshot 4" width="900">
-  <br><em>Original lab capture 4 — VirtualBox_Ubuntu_09_12_2026_17_45_28.png</em>
-</p>
-
-<p align="center">
-  <img src="../Photos/VirtualBox_Ubuntu_09_12_2026_18_05_07.png" alt="Original lab screenshot 5" width="900">
-  <br><em>Original lab capture 5 — VirtualBox_Ubuntu_09_12_2026_18_05_07.png</em>
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_53_17.png" alt="Ubuntu routing table showing the route for 192.168.10.0/24 via the GNS3-side network." width="900">
+  <br><em>Ubuntu routing table showing the route for 192.168.10.0/24 via the GNS3-side network.</em>
 </p>
 
