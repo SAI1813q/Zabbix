@@ -1,4 +1,12 @@
-# Network topology
+# 🗺️ Network Topology
+<p align="center">
+  <img src="https://img.shields.io/badge/Zabbix-8.0-red?logo=zabbix&logoColor=white" alt="Zabbix 8.0">
+  <img src="https://img.shields.io/badge/GNS3-Lab-blue" alt="GNS3 lab">
+  <img src="https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white" alt="Cisco IOS">
+  <img src="https://img.shields.io/badge/SNMP-v2c-orange" alt="SNMPv2c">
+  <img src="https://img.shields.io/badge/Evidence-Original%20Screenshots-success" alt="Original screenshot evidence">
+</p>
+
 
 ## Device inventory
 
@@ -58,3 +66,41 @@ show interfaces FastEthernet0/1
 On PC1, verify its IP address and default gateway, then ping `192.168.10.1`.
 
 > IOS feature support varies by image. The C2691 image used in this lab does not behave like a modern Catalyst switch for every VLAN database/configuration command. Use commands available in the selected image rather than assuming all Catalyst syntax is supported.
+
+
+---
+
+## 🗺️ Network topology — captured lab evidence
+
+These original lab screenshots are stored in the Photos folder and embedded below so readers can inspect the evidence directly in this guide.
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_10_31.png" alt="Original lab screenshot 6" width="900">
+  <br><em>Original lab capture 6 — VirtualBox_Ubuntu_12_12_2026_16_10_31.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_39_55.png" alt="Original lab screenshot 7" width="900">
+  <br><em>Original lab capture 7 — VirtualBox_Ubuntu_12_12_2026_16_39_55.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_16_41_29.png" alt="Original lab screenshot 8" width="900">
+  <br><em>Original lab capture 8 — VirtualBox_Ubuntu_12_12_2026_16_41_29.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_04.png" alt="Original lab screenshot 9" width="900">
+  <br><em>Original lab capture 9 — VirtualBox_Ubuntu_12_12_2026_18_36_04.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_36_20.png" alt="Original lab screenshot 10" width="900">
+  <br><em>Original lab capture 10 — VirtualBox_Ubuntu_12_12_2026_18_36_20.png</em>
+</p>
+
+<p align="center">
+  <img src="../Photos/VirtualBox_Ubuntu_12_12_2026_18_37_16.png" alt="Original lab screenshot 11" width="900">
+  <br><em>Original lab capture 11 — VirtualBox_Ubuntu_12_12_2026_18_37_16.png</em>
+</p>
+
