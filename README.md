@@ -57,12 +57,7 @@ The implementation notes and verification evidence are in:
 
 ## Dashboard and evidence
 
-The repository's original screenshots are preserved in [Photos/](Photos/). Useful starting points:
-
-- GNS3 topology: `VirtualBox_Ubuntu_12_12_2026_18_50_43.png`
-- Zabbix dashboard and graphs: `VirtualBox_Ubuntu_12_12_2026_18_36_20.png`
-- Interface discovery/data: `VirtualBox_Ubuntu_12_12_2026_18_37_16.png`
-- SNMP and IOS CLI evidence: screenshots from `VirtualBox_Ubuntu_12_12_2026_18_39_43.png` onward.
+The original implementation screenshots are preserved in the [Photos/](Photos/) folder. They document the GNS3 topology, Cisco IOS/SNMP checks, Zabbix discovery and latest-data views, and dashboard/graph configuration. Browse the screenshots alongside the implementation and verification notes linked above.
 
 ## Important scope and limitations
 
