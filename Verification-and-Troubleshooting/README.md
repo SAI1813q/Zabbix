@@ -8,7 +8,7 @@
 </p>
 
 
-This document separates checks that were demonstrated in the lab from follow-up work that still needs explicit testing.
+This document records the checks demonstrated in the lab, including a controlled interface-down alert test, and separates them from follow-up work.
 
 ## Verified in the lab
 
@@ -24,9 +24,13 @@ This document separates checks that were demonstrated in the lab from follow-up 
 
 The screenshot set includes CLI output for SNMP configuration, interface information, and SNMP counter checks, as well as Zabbix pages for discovery, latest data, and dashboards.
 
-## Not claimed as verified
+## Alert test demonstrated
 
-The available screenshots do not establish that all trigger conditions were deliberately induced and tested, that alert notifications were delivered to an external destination, or that automated remediation was implemented. Dashboard panels with alert/problem labels are not, by themselves, proof of a complete alert-delivery workflow.
+A controlled link-state test was performed on R1. Shutting the parent interface caused Zabbix to raise **three link-down problems** for the affected VLAN subinterfaces. The interface was then brought back up, and the Problems/history screenshots show the events resolving.
+
+The mailbox screenshot also shows message subjects corresponding to the problem and resolution events. This is evidence that messages for this specific test reached the displayed mailbox. The repository does not yet document the complete media-type/recipient configuration, nor does this single test establish coverage for every trigger or notification scenario.
+
+**Not implemented:** automated remediation. No automatic interface recovery or configuration change is claimed.
 
 ## Troubleshooting sequence
 
@@ -77,7 +81,7 @@ The available screenshots do not establish that all trigger conditions were deli
 
 ## 📷 Verification evidence
 
-These captures show the monitoring views and troubleshooting observations. A displayed problem or message is evidence of the captured UI state, not proof that every possible notification or remediation workflow was tested.
+These captures show the dashboard, three link-down problems, interface recovery, resolved problem history and corresponding mailbox message subjects. They support the specific test described above; they do not prove every possible trigger or notification workflow.
 
 ## 📊 Completed monitoring dashboard
 
