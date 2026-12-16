@@ -282,8 +282,8 @@ The original captures are grouped by what they demonstrate. Each image is embedd
 | VLAN 10 interface counters | ✅ Values returned and increased between checks |
 | Zabbix latest data | ✅ Populated after polling |
 | Dashboard and graph views | ✅ Configured and displayed |
-| End-to-end alert notification delivery | ⏳ Not claimed as tested |
-| Automated remediation | ⏳ Not implemented/documented |
+| Controlled interface-down alert test | ✅ Three R1 VLAN-subinterface link-down problems were raised and later resolved after interface recovery; the Problems/history screenshots show both states |
+| Notification evidence | ✅ Mailbox screenshot shows problem/resolution message subjects; full media-type and recipient configuration is not documented |
 
 ## 🔒 Security and limitations
 
@@ -291,14 +291,14 @@ The original captures are grouped by what they demonstrate. Each image is embedd
 - Restrict SNMP polling to the monitoring server using ACLs/firewall rules.
 - Never publish real community strings or credentials. The lab community value should not be reused.
 - Interface counters are cumulative. A traffic-rate graph requires a correct delta/rate calculation and suitable units.
-- A dashboard panel labelled alerts does not, by itself, prove trigger testing or notification delivery.
+- The controlled test documented here covers one interface-down scenario. A dashboard panel alone is not proof of broader trigger coverage; the mailbox capture shows messages for the recorded problem/resolution events, but the full media-type setup is not documented.
 - Cisco IOS images are not included; use images you are licensed to run.
 
 ## 🚀 Future improvements
 
 - Migrate monitoring to SNMPv3.
-- Configure and test interface-down and utilization triggers.
-- Configure and validate notification delivery.
+- Expand trigger testing to additional interfaces and failure conditions.
+- Document the media type, recipient configuration and notification test procedure.
 - Add CPU, memory, uptime, errors and discards where supported.
 - Export Zabbix templates and sanitized device configurations.
 - Add repeatable traffic-generation tests and document measured rate calculations.
